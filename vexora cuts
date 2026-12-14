@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>VEXORA CUTS | Creative Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --gold: #d6b46a;
+  --black: #080808;
+  --grey: #999;
+}
+
+body {
+  background: var(--black);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+span {
+  color: var(--gold);
+}
+
+/* NAVBAR */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid #252525;
+  position: sticky;
+  top: 0;
+  background: rgba(8,8,8,.95);
+  backdrop-filter: blur(15px);
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Space Grotesk';
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  font-size: 13px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10%;
+  background:
+  radial-gradient(circle at 80% 45%, #342817, transparent 35%),
+  #080808;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk';
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: 1;
+  letter-spacing: -5px;
+  margin: 30px 0;
+}
+
+.hero p {
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  width: fit-content;
+  padding: 16px 28px;
+  background: var(--gold);
+  color: black;
+  font-weight: bold;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-5px);
+}
+
+/* COMMON SECTIONS */
+
+section:not(.hero) {
+  padding: 110px 8%;
+}
+
+.section-title {
+  font-family: 'Space Grotesk';
+  font-size: clamp(35px, 5vw, 55px);
+  margin-bottom: 50px;
+}
+
+/* SERVICES */
+
+.services {
+  background: #0d0d0d;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #151515;
+  padding: 35px;
+  border: 1px solid #292929;
+  min-height: 240px;
+  transition: .4s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--gold);
+  background: #1b1914;
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 30px;
+  font-size: 13px;
+}
+
+.card h2 {
+  font-family: 'Space Grotesk';
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: 'Space Grotesk';
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--gold);
+  border: 1px solid #393027;
+  background:
+  radial-gradient(circle, #40301b, #151515 70%);
+  transition: .4s;
+}
+
+.project:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 40px #000;
+}
+
+.project small {
+  color: #aaa;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+/* ABOUT */
+
+.about {
+  background: #111;
+}
+
+.about-content {
+  max-width: 750px;
+  font-size: 16px;
+  line-height: 2;
+  color: #aaa;
+}
+
+/* PROCESS */
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step {
+  padding: 25px;
+  border-top: 1px solid var(--gold);
+}
+
+.step h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.step p {
+  color: #999;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+/* CONTACT */
+
+.contact {
+  background:
+  radial-gradient(circle at 50% 50%, #302515, #0a0a0a 65%);
+  text-align: center;
+}
+
+.contact h2 {
+  font-family: 'Space Grotesk';
+  font-size: clamp(40px, 7vw, 75px);
+  margin-bottom: 25px;
+}
+
+.contact p {
+  color: #aaa;
+  margin-bottom: 35px;
+}
+
+.socials {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 13px;
+}
+
+.socials a:hover {
+  color: var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 50px 20px;
+  border-top: 1px solid #292929;
+}
+
+footer h2 {
+  font-family: 'Space Grotesk';
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+footer p {
+  color: #777;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: all .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 5px #d6b46a; }
+  50% { text-shadow: 0 0 25px #d6b46a; }
+}
+
+.hero span {
+  animation: glow 3s infinite;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .grid,
+  .portfolio {
+    grid-template-columns: 1fr;
+  }
+
+  .process {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    min-height: 75vh;
+    padding: 10% 7%;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  section:not(.hero) {
+    padding: 75px 7%;
+  }
+}
+
+@media(max-width: 400px) {
+  .process {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+  <a href="#home" class="logo">VEXORA <span>CUTS.</span></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#work">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <p class="tag">WELCOME TO VEXORA CUTS</p>
+
+  <h1>
+    WE DON'T JUST<br>
+    <span>EDIT.</span> WE CREATE<br>
+    IMPACT.
+  </h1>
+
+  <p>Turning Vision Into Visuals.</p>
+
+  <a href="#contact" class="btn">START YOUR PROJECT ↗</a>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+  <h2 class="section-title">
+    OUR <span>SERVICES.</span>
+  </h2>
+
+  <div class="grid">
+
+    <div class="card reveal">
+      <h3>01 / CREATIVE</h3>
+      <h2>Video Editing</h2>
+      <p>Professional cinematic editing, storytelling, sound design and colour grading.</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>02 / ARTIFICIAL INTELLIGENCE</h3>
+      <h2>AI Video Creation</h2>
+      <p>Next-generation AI visuals, creative concepts and AI-powered video production.</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>03 / SOCIAL MEDIA</h3>
+      <h2>Reels & Shorts</h2>
+      <p>Engaging Instagram reels and YouTube shorts that capture attention.</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>04 / BUSINESS</h3>
+      <h2>Brand Promotions</h2>
+      <p>Premium promotional videos and advertisements for businesses and brands.</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>05 / DESIGN</h3>
+      <h2>Motion Graphics</h2>
+      <p>Creative animation, motion typography, transitions and visual effects.</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>06 / DIGITAL</h3>
+      <h2>Social Media Content</h2>
+      <p>Creative digital content to improve your brand's online presence.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="work">
+
+  <h2 class="section-title">
+    SELECTED <span>WORK.</span>
+  </h2>
+
+  <div class="portfolio">
+
+    <div class="project reveal">
+      CINEMATIC EDITS
+      <small>VIDEO EDITING</small>
+    </div>
+
+    <div class="project reveal">
+      AI VISUALS
+      <small>AI VIDEO CREATION</small>
+    </div>
+
+    <div class="project reveal">
+      BRAND PROMOS
+      <small>COMMERCIAL CONTENT</small>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <h2 class="section-title">
+    ABOUT <span>VEXORA.</span>
+  </h2>
+
+  <div class="about-content">
+    <p>
+      VEXORA CUTS is a creative video editing and digital
+      content studio built on creativity, innovation and
+      visual storytelling.
+      <br><br>
+      We transform ordinary ideas into extraordinary visuals
+      through professional editing, AI video creation and
+      modern creative techniques.
+      <br><br>
+      Our mission is simple: Create visuals that make an impact.
+    </p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section id="process">
+
+  <h2 class="section-title">
+    OUR <span>PROCESS.</span>
+  </h2>
+
+  <div class="process">
+
+    <div class="step reveal">
+      <h3>01. DISCOVER</h3>
+      <p>Understand your idea, requirements and creative vision.</p>
+    </div>
+
+    <div class="step reveal">
+      <h3>02. CREATE</h3>
+      <p>Transform your idea into a professional visual concept.</p>
+    </div>
+
+    <div class="step reveal">
+      <h3>03. REFINE</h3>
+      <p>Polish every detail and make necessary revisions.</p>
+    </div>
+
+    <div class="step reveal">
+      <h3>04. DELIVER</h3>
+      <p>Deliver the final project ready for publishing.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <h2>
+    LET'S CREATE<br>
+    <span>SOMETHING ICONIC.</span>
+  </h2>
+
+  <p>Your vision deserves a powerful visual identity.</p>
+
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20VEXORA%20CUTS%2C%20I%20need%20a%20creative%20project"
+     class="btn" target="_blank">
+     LET'S TALK ↗
+  </a>
+
+  <div class="socials">
+    <a href="https://instagram.com/YOUR_USERNAME" target="_blank">INSTAGRAM ↗</a>
+    <a href="mailto:YOUR_EMAIL@gmail.com">EMAIL ↗</a>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>VEXORA <span>CUTS.</span></h2>
+
+  <p>Turning Vision Into Visuals.</p>
+
+  <p>CREATIVITY. QUALITY. IMPACT.</p>
+
+  <p>© 2026 VEXORA CUTS. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// Smooth scrolling
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+  link.addEventListener("click", function(event) {
+
+    const target = document.querySelector(this.getAttribute("href"));
+
+    if(target) {
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
